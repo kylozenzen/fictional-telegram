@@ -1,17 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Meta tags for character set, viewport, title, and description -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Content That Converts | Photo, Video & Strategy | Nobody Studios</title>
   <meta name="description" content="Need content that actually works? Nobody Studios offers professional photography, video, and marketing strategy in San Antonio, TX for brands and people ready to look as great online as they do in real life." />
+  
+  <!-- Google Fonts and Favicon -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" href="https://placehold.co/32x32/0b0b10/6ac8ff?text=N" type="image/png">
+  
+  <!-- Internal CSS -->
   <style>
+    /* --- CSS VARIABLES (THEME) --- */
     :root{--bg:#0b0b10; --panel:#15161e; --panel-border:#22232f; --text:#f3f4f7; --muted:#9ca3af; --acc-1:#6ac8ff; --acc-2:#66e2a3; --shadow:0 8px 28px rgba(0,0,0,.40); --gradient:linear-gradient(135deg, var(--acc-1), var(--acc-2))}
+    
+    /* --- BASE STYLES --- */
     *{box-sizing:border-box;scroll-behavior:smooth}
     body{margin:0;font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:1.05rem}
-    body.no-scroll { overflow: hidden; }
+    body.no-scroll { overflow: hidden; } /* Prevents scrolling when a modal/drawer is open */
     a{color:inherit;text-decoration:none}
     .container{max-width:1100px;margin:0 auto;padding:0 20px}
     img, svg, video { max-width: 100%; height: auto; }
@@ -26,15 +34,22 @@
         opacity: 1;
         transform: translateY(0);
     }
-    .service-card, .connect-card, .card {
+    .service-card, .connect-card, .card, .portfolio-item {
         transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     }
-    .service-card:hover, .connect-card:hover {
+    .service-card:hover, .connect-card:hover, .portfolio-item:hover {
         transform: translateY(-5px);
         box-shadow: 0 12px 35px rgba(0,0,0,.5);
     }
     .card:not(.featured):hover {
         border-color: var(--acc-1);
+    }
+
+    /* --- Keyframes for Promotional Banner Glow --- */
+    @keyframes pulse-glow {
+        0% { box-shadow: 0 0 25px rgba(106,200,255,0.15); }
+        50% { box-shadow: 0 0 35px rgba(106,200,255,0.3); }
+        100% { box-shadow: 0 0 25px rgba(106,200,255,0.15); }
     }
 
     /* --- GLOBAL STYLES & HELPERS --- */
@@ -44,7 +59,7 @@
     .brand .nobody{color:#fff}
     .brand .studios{background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
     nav.primary{display:none;align-items:center;gap:12px}
-    @media(min-width:768px){nav.primary{display:flex}}
+    @media(min-width:768px){nav.primary{display:flex}} /* Show nav on larger screens */
     nav.primary a{color:var(--muted);font-weight:600;transition: all .3s;padding:6px 12px;border-radius:6px}
     nav.primary a:hover{color:#fff; background: rgba(255,255,255,0.05);}
     .btn{display:inline-block;background:var(--gradient);color:#08131a;padding:12px 24px;border-radius:8px;font-weight:700;box-shadow:var(--shadow);transition:transform .2s ease, box-shadow .2s ease}
@@ -58,10 +73,12 @@
     .text-center{text-align:center}
 
     /* --- SECTION 1: HERO --- */
-    .hero{color:#fff; padding:120px 0; text-align:center; overflow:hidden; position:relative; background: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; }
+    .hero{color:#fff; padding:120px 0; text-align:center; overflow:hidden; position:relative; 
+        background: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat; /* Fallback background image */
+    }
     .hero h1, .hero .hero__tag { text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
     .hero-video { position: absolute; top: 50%; left: 50%; width: 100%; height: 100%; object-fit: cover; transform: translate(-50%, -50%); z-index: -2; display: none; }
-    @media(min-width: 768px){ .hero-video {display: block;} }
+    @media(min-width: 768px){ .hero-video {display: block;} } /* Show video on larger screens */
     .hero-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, rgba(11,11,16,0.5) 0%, var(--bg) 80%); z-index: -1; }
     .hero .container{position:relative;z-index:2}
     .hero__tag{font-size:1.25rem;color:#ddd;margin:0 auto 24px;max-width:600px; line-height: 1.5;}
@@ -83,31 +100,18 @@
     }
     .guide-intro-grid { 
         display: flex; 
-        flex-direction: column; 
-        gap: 30px; 
+        justify-content: center;
         align-items: center; 
         text-align: center; 
     }
-    @media(min-width: 768px) {
-        .guide-intro-grid { 
-            flex-direction: row;
-            text-align: left; 
-            align-items: center; 
-        } 
-    }
-    .guide-image {
-        flex-shrink: 0;
-        width: 100%;
-        max-width: 250px;
-    }
-    @media(min-width: 768px) {
-        .guide-image {
-            width: 210px;
-        }
-    }
-    .guide-image img { border-radius: 12px; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
     .guide-content { flex: 1; }
-    .guide-content p { color: var(--muted); margin: 0; max-width: 60ch; }
+    .guide-content p { 
+        color: var(--muted); 
+        margin: 0 auto; 
+        max-width: 55ch; 
+        font-size: 1.25rem; /* Increased font size */
+        line-height: 1.7; /* Adjusted line height for readability */
+    }
     .guide-stats { 
         display: flex; 
         gap: 30px; 
@@ -127,9 +131,113 @@
     .service-card .icon{margin-bottom:16px;color:var(--acc-2)}
     .service-card p{color:var(--muted);font-size:1rem;margin-bottom:0}
 
+    /* --- PORTFOLIO SECTION STYLES --- */
+    .portfolio-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-top: 40px;
+    }
+    @media(min-width: 576px) { .portfolio-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media(min-width: 992px) { .portfolio-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .portfolio-item {
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+        border-radius: 12px;
+        border: 1px solid var(--panel-border);
+    }
+    .portfolio-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+    .portfolio-item:hover img {
+        transform: scale(1.05); /* Slight zoom on hover */
+    }
+    .portfolio-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(11,11,16,0.9) 0%, rgba(11,11,16,0) 100%);
+        color: white;
+        padding: 40px 20px 20px;
+        opacity: 0; /* Hidden by default */
+        transition: opacity 0.3s ease;
+    }
+    .portfolio-item:hover .portfolio-overlay {
+        opacity: 1; /* Show on hover */
+    }
+    .portfolio-overlay p { margin: 0; font-weight: 700; font-size: 1.1rem; }
+    .portfolio-overlay span { font-size: 0.9rem; color: var(--muted); }
+
+    /* --- LIGHTBOX (IMAGE MODAL) STYLES --- */
+    .lightbox {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.9);
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+        animation: fadeIn 0.3s;
+    }
+    .lightbox-content {
+        margin: auto;
+        display: block;
+        max-width: 90%;
+        max-height: 80%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .lightbox-close {
+        position: absolute;
+        top: 25px;
+        right: 35px;
+        color: #f1f1f1;
+        font-size: 40px;
+        font-weight: bold;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+    .lightbox-close:hover, .lightbox-close:focus { color: #bbb; }
+    #lightbox-caption {
+        text-align: center;
+        color: #ccc;
+        padding: 10px 0;
+        position: absolute;
+        bottom: 5%;
+        width: 100%;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
     /* --- SECTION 5: PRICING --- */
-    .launch-deal-banner { background: var(--panel); border: 1px solid var(--acc-1); border-radius: 14px; padding: 30px; text-align: center; box-shadow: 0 0 25px rgba(106,200,255,0.15); margin: 0 0 60px; }
+    .launch-deal-banner { 
+        background: var(--panel); 
+        border: 1px solid var(--acc-1); 
+        border-radius: 14px; 
+        padding: 30px; 
+        text-align: center; 
+        margin: 0 0 60px; 
+        animation: pulse-glow 3s infinite ease-in-out;
+    }
     .launch-deal-banner h3 { font-size: 1.8rem; color: var(--acc-1); margin-bottom: 8px; }
+    .launch-deal-banner p {
+        color: var(--muted);
+        font-size: 1.1rem;
+        max-width: 60ch;
+        margin: 16px auto 0;
+        line-height: 1.6;
+    }
     .packages{display:grid;gap:24px;margin-top:40px}
     .card{background:var(--panel);padding:24px;border-radius:12px;border:1px solid var(--panel-border);box-shadow:var(--shadow);display:flex;flex-direction:column}
     .card.featured{border-color:var(--acc-1);box-shadow:0 0 25px rgba(106,200,255,0.2)}
@@ -143,20 +251,20 @@
         .packages{grid-template-columns:repeat(3,1fr)}
         .card.featured{transform:scale(1.05)}
     }
-    @media(max-width: 991px) {
+    @media(max-width: 991px) { /* On smaller screens, make packages horizontally scrollable */
         .packages {
             grid-auto-flow: column;
             grid-auto-columns: 85%;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             padding-bottom: 1rem;
-            scrollbar-width: none;
+            scrollbar-width: none; /* Hide scrollbar for Firefox */
         }
-        .packages::-webkit-scrollbar { display: none; }
+        .packages::-webkit-scrollbar { display: none; } /* Hide scrollbar for Chrome/Safari */
         .card { scroll-snap-align: start; }
     }
     
-    /* --- SECTION 6: THE CTA --- */
+    /* --- SECTION 6: THE CTA / CONNECT --- */
     .connect-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 40px; }
     @media(min-width:576px){.connect-grid{grid-template-columns:repeat(2,1fr)}}
     @media(min-width:992px){.connect-grid{grid-template-columns:repeat(4,1fr)}}
@@ -169,7 +277,7 @@
     /* --- FOOTER & MOBILE NAV --- */
     footer{text-align:center;padding:30px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--panel-border);margin-top:60px}
     .hamburger{display:block;appearance:none;background:none;border:1px solid var(--panel-border);border-radius:8px;padding:8px;color:var(--text);cursor:pointer; z-index: 101;}
-    @media(min-width:768px){.hamburger{display:none}}
+    @media(min-width:768px){.hamburger{display:none}} /* Hide hamburger on desktop */
     .mobile-drawer{display:none;position:fixed;top:16px;right:16px;left:16px;background:#0f1116;border:1px solid var(--panel-border);border-radius:12px;box-shadow:var(--shadow);padding:10px;z-index:100}
     .mobile-drawer a{display:block;padding:12px;border-radius:8px;color:var(--text);font-weight:600}
     .mobile-drawer a:hover{background:var(--panel);color:#fff}
@@ -178,23 +286,31 @@
 </head>
 <body>
 
+  <!-- Header section with logo, desktop navigation, and mobile menu button -->
   <header>
     <div class="container">
+      <!-- Logo/Brand Name -->
       <a href="#" class="brand" aria-label="Home">
         <span class="nobody">Nobody</span> <span class="studios">Studios</span>
       </a>
+      <!-- Desktop Navigation -->
       <nav class="primary" aria-label="Primary">
         <a href="#problem">The Problem</a>
         <a href="#services">The Arsenal</a>
+        <!-- Link to Portfolio (currently commented out) -->
+        <!-- <a href="#portfolio">Our Work</a> -->
         <a href="#pricing">The Prices</a>
       </nav>
+      <!-- Hamburger button for mobile menu -->
       <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
     </div>
+    <!-- Mobile Navigation Drawer -->
     <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
       <a href="#problem">The Problem</a>
       <a href="#services">The Arsenal</a>
+      <!-- <a href="#portfolio">Our Work</a> -->
       <a href="#pricing">The Prices</a>
       <a href="#contact" class="btn">Fix My Content</a>
     </div>
@@ -204,9 +320,11 @@
 
     <!-- SECTION 1: HERO -->
     <section class="hero section">
-      <video autoplay loop muted playsinline class="hero-video" poster="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop">
+      <!-- Background video for desktop -->
+      <video autoplay loop muted playsinline class="hero-video" poster="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=1600&auto-format&fit=crop">
         <source src="https://cdn.coverr.co/videos/coverr-a-man-filming-a-mountain-landscape-with-a-drone-49/1080p.mp4" type="video/mp4">
       </video>
+      <!-- Overlay to darken the video/image for text readability -->
       <div class="hero-overlay"></div>
       <div class="container">
         <h1>Trust Nobody.</h1>
@@ -237,20 +355,18 @@
         </div>
     </section>
 
-    <!-- SECTION 3: THE GUIDE -->
+    <!-- SECTION 3: THE GUIDE (Founder Info) -->
     <section id="guide" class="section">
         <div class="container">
             <h2 class="text-center animate-on-scroll">Your Content Partner, Not Just Some Random with a Camera.</h2>
             
             <div class="guide-box animate-on-scroll">
                 <div class="guide-intro-grid">
-                    <div class="guide-image">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Ben, the founder and content strategist at Nobody Studios" onerror="this.onerror=null;this.src='https://placehold.co/600x600/15161e/f3f4f7?text=Ben';">
-                    </div>
                     <div class="guide-content">
                         <p>For 6+ years, I wasn't just taking pictures; I was building content engines for major brands. Now I'm bringing that same high-level experience directly to you. No middle-men. No nonsense.</p>
                     </div>
                 </div>
+                <!-- Key performance statistics -->
                 <div class="guide-stats">
                     <div class="guide-stat animate-on-scroll"><div class="stat-number">470M+</div><div class="stat-label">Impressions Generated</div></div>
                     <div class="guide-stat animate-on-scroll"><div class="stat-number">15M+</div><div class="stat-label">Engagements Driven</div></div>
@@ -266,21 +382,25 @@
             <h2 class="animate-on-scroll">A Full Suite of Ways to Look Awesome.</h2>
             <p class="subheading animate-on-scroll">From stunning visuals to a strategy that actually works.</p>
             <div class="services-grid">
+                <!-- Service Card: Photography -->
                 <div class="service-card animate-on-scroll">
                     <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
                     <h3>Photography</h3>
                     <p>Photos that don't look like stock photos.</p>
                 </div>
+                <!-- Service Card: Videography -->
                 <div class="service-card animate-on-scroll">
                     <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg></div>
                     <h3>Videography</h3>
                     <p>Short-form videos that stop the scroll.</p>
                 </div>
+                <!-- Service Card: Drone -->
                 <div class="service-card animate-on-scroll">
                     <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8l-8.2 1.8a.5.5 0 0 0-.3.9l8.6 8.5.9-.3z"></path></svg></div>
                     <h3>Drone Content</h3>
                     <p>Epic aerial shots that make you look bigger.</p>
                 </div>
+                <!-- Service Card: Strategy -->
                 <div class="service-card animate-on-scroll">
                     <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6h6M21.5 22v-6h-6"/><path d="M22 11.5A10 10 0 0 0 3.5 12.5"/><path d="M2 12.5a10 10 0 0 0 18.5-1"/></svg></div>
                     <h3>Strategy</h3>
@@ -290,17 +410,57 @@
         </div>
     </section>
 
+    <!-- PORTFOLIO SECTION (This whole section is commented out, hiding it from the page) -->
+    <!-- To re-enable it, remove the "<!--" from the beginning and the "-->" from the end. -->
+    <!--
+    <section id="portfolio" class="section">
+      <div class="container text-center">
+          <h2 class="animate-on-scroll">The Proof Is In The Pixels.</h2>
+          <p class="subheading animate-on-scroll">We don't just talk the talk. Here's a glimpse of the visual stories we've helped create.</p>
+          <div class="portfolio-grid">
+              <div class="portfolio-item animate-on-scroll" data-caption="Executive Headshot for Tech Startup">
+                  <img src="https://images.unsplash.com/photo-1552374196-c4e7ff30e123?q=80&w=800&auto=format&fit=crop" alt="Professional headshot of a man in a suit" loading="lazy">
+                  <div class="portfolio-overlay"><p>Acme Corp</p><span>Portraits</span></div>
+              </div>
+              <div class="portfolio-item animate-on-scroll" data-caption="Product Photography for an E-commerce Brand">
+                  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="Stylish product shot of a watch" loading="lazy">
+                  <div class="portfolio-overlay"><p>Timeless Watches</p><span>Product</span></div>
+              </div>
+              <div class="portfolio-item animate-on-scroll" data-caption="Drone Videography Still for a Travel Agency">
+                  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop" alt="Aerial drone shot of a misty mountain range" loading="lazy">
+                  <div class="portfolio-overlay"><p>Wanderlust Travel</p><span>Drone</span></div>
+              </div>
+              <div class="portfolio-item animate-on-scroll" data-caption="Lifestyle Content for a Fashion Influencer">
+                  <img src="https://images.unsplash.com/photo-1521119989659-a83eee488004?q=80&w=800&auto=format&fit=crop" alt="Creative portrait with colorful powder" loading="lazy">
+                  <div class="portfolio-overlay"><p>Style by Sofia</p><span>Lifestyle</span></div>
+              </div>
+              <div class="portfolio-item animate-on-scroll" data-caption="Candid Portrait for a Personal Brand">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Candid outdoor portrait of a smiling man" loading="lazy">
+                  <div class="portfolio-overlay"><p>Jameson Consulting</p><span>Portraits</span></div>
+              </div>
+              <div class="portfolio-item animate-on-scroll" data-caption="Event Coverage for a Local Music Festival">
+                  <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd51622?q=80&w=800&auto=format&fit=crop" alt="Musician playing guitar on a dimly lit stage" loading="lazy">
+                  <div class="portfolio-overlay"><p>River City Fest</p><span>Events</span></div>
+              </div>
+          </div>
+      </div>
+    </section>
+    -->
+
     <!-- SECTION 5: PRICING -->
     <section id="pricing" class="section">
       <div class="container">
         <div class="text-center">
+            <!-- Special introductory offer banner -->
             <div class="launch-deal-banner animate-on-scroll">
-                <h3>🚀 LAUNCH DEAL ALERT 🚀</h3>
-                <p class="subheading" style="margin: 8px 0 0;">You're early. Your reward is getting big-agency quality without the soul-crushing price tag. These prices won't last. No, seriously.</p>
+                <h3>🚀 The "Get In Early" Deal 🚀</h3>
+                <p>Here's the deal: I'm kicking off my freelance venture. That means you get 6+ years of big-brand experience at a price that absolutely will not last. It's a win-win: you get killer content, and I get a great foundational client. Let's do this.</p>
             </div>
             <h2 class="animate-on-scroll">Our Prices. Less Painful Than a Root Canal.</h2>
         </div>
+        <!-- Pricing packages container -->
         <div class="packages">
+          <!-- Pricing Card 1 -->
           <div class="card animate-on-scroll">
             <h3>The Social Refresh</h3>
             <div class="price">$299</div>
@@ -313,6 +473,7 @@
             </ul>
             <a href="mailto:hirebencampbell@gmail.com?subject=The Social Refresh Package" class="btn">Book This</a>
           </div>
+          <!-- Pricing Card 2 (Featured) -->
           <div class="card featured animate-on-scroll">
             <h3>The Content Engine</h3>
             <div class="price">$599</div>
@@ -326,6 +487,7 @@
             </ul>
             <a href="mailto:hirebencampbell@gmail.com?subject=The Content Engine Package" class="btn">Start The Engine</a>
           </div>
+          <!-- Pricing Card 3 -->
           <div class="card animate-on-scroll">
             <h3>The "We Mean Business"</h3>
             <div class="price">$750<span>+</span></div>
@@ -343,27 +505,31 @@
       </div>
     </section>
     
-    <!-- SECTION 6: GET CONNECTED -->
+    <!-- SECTION 6: GET CONNECTED (Contact/Social Links) -->
     <section id="contact" class="section">
       <div class="container text-center">
         <h2 class="animate-on-scroll">Get Connected.</h2>
         <p class="subheading animate-on-scroll">Here's how to book me, stalk me, or ask things you're probably wondering.</p>
         <div class="connect-grid">
+            <!-- Connect Card: Email -->
             <a href="mailto:hirebencampbell@gmail.com?subject=Booking Inquiry from your Website" class="connect-card animate-on-scroll">
                 <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
                 <h3>Book Me</h3>
                 <p>Ready to go? Send an email and let's make it happen.</p>
             </a>
+            <!-- Connect Card: Instagram -->
             <a href="https://www.instagram.com/nbdy.studios" target="_blank" rel="noopener noreferrer" class="connect-card animate-on-scroll">
                 <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></div>
                 <h3>Instagram</h3>
                 <p>See my latest work and behind-the-scenes stuff.</p>
             </a>
+            <!-- Connect Card: Blog -->
             <a href="https://medium.com/@hirebencampbell" target="_blank" rel="noopener noreferrer" class="connect-card animate-on-scroll">
                 <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></div>
                 <h3>My Blog</h3>
                 <p>Marketing tips and content strategies that don't suck.</p>
             </a>
+            <!-- Connect Card: FAQ -->
             <a href="#" class="connect-card animate-on-scroll">
                 <div class="icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
                 <h3>FAQ</h3>
@@ -375,53 +541,113 @@
 
   </main>
 
+  <!-- Footer -->
   <footer>
     <div class="container">
       <p>© Nobody Studios • Stop Sucking at Content • San Antonio, TX</p>
     </div>
   </footer>
 
+  <!-- Lightbox Modal HTML (for portfolio pop-up) -->
+  <div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Enlarged portfolio image">
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <!-- JavaScript Section -->
   <script>
-    // --- Mobile Nav Logic ---
+    // --- Mobile Navigation Logic ---
     const hamburgerBtn = document.querySelector('.hamburger');
     const mobileDrawer = document.getElementById('mobile-drawer');
+    
+    // Function to open the mobile navigation drawer
     function openDrawer() {
         if(mobileDrawer) mobileDrawer.style.display = 'block';
         if(hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'true');
-        document.body.classList.add('no-scroll');
+        document.body.classList.add('no-scroll'); // Prevent page scroll
     }
+    // Function to close the mobile navigation drawer
     function closeDrawer() {
         if(mobileDrawer) mobileDrawer.style.display = 'none';
         if(hamburgerBtn) hamburgerBtn.setAttribute('aria-expanded', 'false');
-        document.body.classList.remove('no-scroll');
+        document.body.classList.remove('no-scroll'); // Re-enable page scroll
     }
+    
+    // Event listener for the hamburger button click
     hamburgerBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
+        e.stopPropagation(); // Prevents the document click listener from firing immediately
         const isOpen = mobileDrawer?.style.display === 'block';
         if (isOpen) { closeDrawer(); } else { openDrawer(); }
     });
+    
+    // Event listener to close the drawer if user clicks outside of it
     document.addEventListener('click', (e) => {
         if (mobileDrawer && mobileDrawer.style.display === 'block') {
             if (!mobileDrawer.contains(e.target) && e.target !== hamburgerBtn) { closeDrawer(); }
         }
     });
+    
+    // Event listener to close the drawer when a link inside it is clicked
     mobileDrawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { closeDrawer(); }));
 
     // --- On-Scroll Animation Logic ---
+    // Uses the Intersection Observer API to detect when an element enters the viewport
     const animationObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
+            // If the element is intersecting (visible)
             if (entry.isIntersecting) {
+                // Add the 'is-visible' class to trigger the CSS animation
                 entry.target.classList.add('is-visible');
-                // REMOVED number animation logic from here
             }
         });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.1 }); // Trigger when 10% of the element is visible
 
+    // Observe all elements with the class '.animate-on-scroll'
     document.querySelectorAll('.animate-on-scroll').forEach(el => {
         animationObserver.observe(el);
     });
 
-    // REMOVED the entire Number Counting Animation Function
+    // --- Lightbox Logic ---
+    // This script will only run if the lightbox and portfolio sections are active in the HTML.
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox) {
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+        const closeBtn = document.querySelector('.lightbox-close');
+
+        // Add a click event to each portfolio item
+        portfolioItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const caption = item.dataset.caption; // Get caption from data-caption attribute
+                
+                lightbox.style.display = 'block'; // Show the lightbox
+                document.body.classList.add('no-scroll'); // Prevent background scroll
+                if (lightboxImg) lightboxImg.src = img.src; // Set the image source
+                if (lightboxCaption) lightboxCaption.textContent = caption || ''; // Set the caption text
+            });
+        });
+
+        // Function to close the lightbox
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+            document.body.classList.remove('no-scroll');
+        }
+
+        // Close lightbox when the 'x' button is clicked
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeLightbox);
+        }
+
+        // Close lightbox when clicking on the background overlay
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+    }
   </script>
 </body>
 </html>
